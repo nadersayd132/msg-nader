@@ -1,0 +1,353 @@
+/* =================================
+   BASE STYLES
+================================= */
+:root {
+    color-scheme: dark;
+    --bg: #080d20;
+    --surface: #111833;
+    --field: #0b1127;
+    --line: #293259;
+    --text: #f3f1fb;
+    --muted: #aab0cf;
+    --gold: #f2cd7c;
+    --danger: #ff9a9a;
+    --success: #8fe3b4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #1b2350 0, var(--bg) 60%) var(--bg);
+    color: var(--text);
+    font-family: "Cairo", system-ui, sans-serif;
+    line-height: 1.7;
+}
+
+.hidden { display: none !important; }
+.hp-field { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; pointer-events: none; }
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 120px 90px, #f2cd7c, transparent),
+        radial-gradient(1px 1px at 80px 160px, #cfd6ff, transparent);
+    background-size: 190px 210px;
+    opacity: .45;
+}
+
+.page-wrap, .admin-wrap { margin-inline: auto; }
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 72px;
+    border-bottom: 1px solid var(--line);
+}
+.brand { direction: ltr; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: 2px; }
+.brand span, footer span, .card-star, .hero-symbol, .hero h1 span, .required { color: var(--gold); }
+.year-pill { border: 1px solid var(--line); border-radius: 99px; padding: 5px 13px; font-size: 12px; }
+.back-link { color: var(--muted); font-size: 13px; text-decoration: none; }
+
+.hero { margin-top: 56px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.hero-symbol { font-size: 42px; text-align: center; }
+h1 { line-height: 1.45; margin: 8px 0 14px; }
+.hero h1 { font-size: 48px; }
+h2 { margin: 0; font-size: 21px; }
+.hero-copy { max-width: 500px; margin-inline: auto; color: var(--muted); }
+
+.message-card, .login-card {
+    width: 100%;
+    max-width: 580px;
+    margin: 30px auto 0;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    text-align: start;
+}
+.login-card { max-width: 440px; margin-top: 50px; text-align: center; }
+.login-card form { text-align: start; }
+.card-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.small-label { display: block; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+.card-star { font-size: 24px; }
+
+label { display: block; margin: 16px 0 6px; font-size: 14px; font-weight: 600; }
+.optional, .muted, .form-footer, .privacy-note, footer { color: var(--muted); }
+.optional { font-weight: 400; font-size: 12px; }
+
+input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    color: var(--text);
+    font: inherit;
+}
+textarea { resize: vertical; min-height: 130px; }
+input:focus, textarea:focus { border-color: var(--gold); outline: 1px solid var(--gold); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.form-footer { display: flex; justify-content: space-between; gap: 6px; margin-top: 7px; font-size: 11px; }
+
+button { font-family: inherit; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+.primary-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 15px;
+    font-weight: 800;
+}
+.secondary-btn, .delete-btn {
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+}
+.delete-btn { color: var(--danger); font-size: 12px; }
+
+.status { margin: 12px 0 0; text-align: center; font-size: 13px; }
+.status:empty { margin: 0; }
+.status.error { color: var(--danger); }
+.status.success { color: var(--success); }
+.privacy-note { font-size: 12px; margin-top: 18px; }
+footer { text-align: center; font-size: 12px; padding: 40px 0 24px; }
+
+.dashboard { padding-top: 46px; }
+.dashboard-head, .inbox-toolbar, .message-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.admin-title { font-size: 30px; }
+.stats-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0 32px; }
+.stat-card, .message-item, .empty-state { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 18px; }
+.stat-card span { display: block; color: var(--muted); font-size: 12px; }
+.stat-card strong { font-size: 27px; color: var(--gold); }
+.messages-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+.message-sender { font-weight: 700; }
+.message-meta time { color: var(--muted); font-size: 12px; }
+.message-body { white-space: pre-wrap; }
+.empty-state { text-align: center; color: var(--muted); }
+
+/* =================================
+   RESPONSIVE FIX - ALL DEVICES
+================================= */
+
+html {
+    width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+.page-wrap,
+.admin-wrap {
+    width: calc(100% - 32px);
+    max-width: 900px;
+    min-width: 0;
+}
+
+.message-card,
+.login-card,
+.stat-card,
+.message-item {
+    min-width: 0;
+    max-width: 100%;
+}
+
+input,
+textarea,
+button {
+    max-width: 100%;
+    min-width: 0;
+}
+
+textarea {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-head,
+.inbox-toolbar,
+.message-meta,
+.form-footer {
+    flex-wrap: wrap;
+}
+
+.message-body {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        margin-top: 38px;
+        padding-inline: 5px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 7vw, 44px);
+    }
+
+    .dashboard {
+        padding-top: 30px;
+    }
+
+    .dashboard-head {
+        gap: 12px;
+    }
+
+    .dashboard-head .secondary-btn {
+        flex-shrink: 0;
+    }
+
+    .message-item {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 540px) {
+    .page-wrap,
+    .admin-wrap {
+        width: calc(100% - 26px);
+    }
+
+    .topbar {
+        height: 62px;
+    }
+
+    .brand {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .year-pill {
+        font-size: 10px;
+        padding: 5px 9px;
+    }
+
+    .hero {
+        margin-top: 30px;
+    }
+
+    .hero-symbol {
+        font-size: 34px;
+    }
+
+    .hero h1 {
+        font-size: clamp(28px, 8.5vw, 38px);
+        line-height: 1.5;
+    }
+
+    .hero-copy {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    .message-card,
+    .login-card {
+        margin-top: 22px;
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .card-heading {
+        gap: 8px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    input,
+    textarea {
+        font-size: 16px;
+    }
+
+    .primary-btn {
+        min-height: 48px;
+    }
+
+    .dashboard-head {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .dashboard-head .secondary-btn {
+        width: 100%;
+    }
+
+    .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px 9px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .message-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .message-body {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .page-wrap,
+    .admin-wrap {
+        width: calc(100% - 20px);
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .message-card,
+    .login-card {
+        padding: 14px 11px;
+    }
+
+    .year-pill {
+        font-size: 9px;
+    }
+}
+.deadline-note {
+    max-width: 580px;
+    margin: 24px auto 0;
+    padding: 12px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
